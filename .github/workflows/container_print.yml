@@ -1,0 +1,24 @@
+name: Impresiones en contenedor (test_1)
+
+on:
+  push:
+    branches:
+      - test_1
+
+jobs:
+  print_in_container:
+    runs-on: ubuntu-latest
+    container:
+      image: node:16
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v3
+
+      - name: Mostrar versión de Node (dentro del contenedor)
+        run: node --version
+
+      - name: Impresiones (pasos separados)
+        run: |
+          echo "Impresión 1"
+          echo "Impresión 2"
+          echo "Impresión 3"
